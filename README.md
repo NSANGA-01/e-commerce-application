@@ -59,6 +59,27 @@ npm run dev
 
 Then open `http://localhost:8000`.
 
+## Daily order statistics
+
+Generate a report for the current day, or pass a date in `YYYY-MM-DD` format:
+
+```bash
+php artisan orders:daily-statistics
+php artisan orders:daily-statistics --date=2026-12-01
+```
+
+The report includes the total, pending, and completed orders received that day, plus the total value of completed orders. It runs daily at 23:59 in the application timezone and appends its output to `storage/logs/daily-order-statistics.log`.
+
+Admins can also open **Daily report** from the Orders or Products screen and select a date to view its statistics.
+
+To run scheduled tasks in development, start Laravel's scheduler:
+
+```bash
+php artisan schedule:work
+```
+
+In production, configure the system scheduler to run `php artisan schedule:run` every minute.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of common tasks in many web projects, such as:

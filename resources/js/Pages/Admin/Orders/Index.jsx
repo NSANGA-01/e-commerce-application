@@ -9,9 +9,12 @@ export default function Index({ orders, selectedOrder, flash }) {
         <div className="min-h-screen bg-base-200">
             <div className="navbar bg-base-100 shadow-sm px-4">
                 <h1 className="text-xl font-bold">Order management</h1>
+                <a className="btn btn-sm btn-ghost ml-auto" href={route("admin.reports.daily-orders")}>
+                    Daily report
+                </a>
                 <button
                     type="button"
-                    className="btn btn-sm btn-ghost ml-auto"
+                    className="btn btn-sm btn-ghost"
                     onClick={() => router.post(route("admin.logout"))}
                 >
                     Logout
